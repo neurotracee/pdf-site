@@ -412,7 +412,40 @@ h2{font-size:clamp(28px,3vw,42px);line-height:1.18;letter-spacing:-.02em;margin:
   .rv{opacity:1;transform:none}
 }
 </style>
-</head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PDF 隐私打码工具",
+  "alternateName": "PDF Privacy Masker",
+  "url": "https://neurotracee.github.io/pdf-site/",
+  "description": "本地离线运行的 PDF 隐私信息打码工具。手机号、身份证号、银行卡号、姓名、地址自动识别，用不可还原的马赛克覆盖并抹除底层文字层，全程不上传。",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "PDF 隐私处理",
+  "operatingSystem": "Windows, Android, Linux",
+  "softwareVersion": "1.4.10.1",
+  "downloadUrl": "https://gitee.com/bio234/pdf-privacy-masker/releases/latest",
+  "installUrl": "https://gitee.com/bio234/pdf-privacy-masker/releases/latest",
+  "screenshot": "https://neurotracee.github.io/pdf-site/",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "author": { "@type": "Person", "name": "neurotracee", "url": "https://github.com/neurotracee" },
+  "publisher": { "@type": "Person", "name": "neurotracee" },
+  "featureList": [
+    "本地离线处理，不上传文件",
+    "自动识别手机号、身份证号、银行卡号、邮箱、座机号、地址、出生日期、性别年龄、姓名",
+    "不可还原的马赛克并抹除文字层",
+    "扫描件与拍照件本地 OCR 识别",
+    "手动框选打码与逐条确认"
+  ],
+  "sameAs": [
+    "https://github.com/neurotracee/pdf-privacy-masker",
+    "https://gitee.com/bio234/pdf-privacy-masker"
+  ]
+}
+</script></head>
 <body>
 <div class="bg"></div>
 
@@ -457,17 +490,17 @@ h2{font-size:clamp(28px,3vw,42px);line-height:1.18;letter-spacing:-.02em;margin:
         <span class="eyebrow"><i class="dot"></i><span data-i18n="hero.badge">本地离线 · 不上传 · 开源 AGPL-3.0</span></span>
         <h1 data-i18n="hero.h1">把 PDF 里的隐私，<br><span class="grad">留在 PDF 里。</span></h1>
         <p class="lead" data-i18n="hero.lead">把 PDF 拖进去，手机号、身份证号、银行卡号、姓名、地址自动认出，用<b>不可还原的马赛克</b>盖掉，并把底层文字层一并抹除。全程在你自己的电脑上跑，原文件一个字节都不动。</p>
-        <div class="cta">
-          <a class="btn primary" id="ctaGitee" href="https://gitee.com/bio234/pdf-privacy-masker/releases/latest" target="_blank" rel="noopener">
+                <div class="cta">
+          <a class="btn primary" id="ctaWin" href="https://gitee.com/bio234/pdf-privacy-masker/releases/download/v1.4.10.1/PDFPrivacyMasker-1.4.10.1.exe" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-            <span data-i18n="hero.ctaGitee">Gitee 免费下载</span><small style="font-weight:500;font-size:.72em;opacity:.85" data-i18n="hero.ctaGiteeNote">国内推荐 · 更快更稳</small>
+            <span data-i18n="hero.ctaWin">Windows 下载</span><small style="font-weight:500;font-size:.72em;opacity:.85" data-i18n="hero.ctaWinNote">.exe · 免安装</small>
           </a>
-          <a class="btn" id="ctaGithub" href="https://github.com/neurotracee/pdf-privacy-masker/releases/latest" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 015 0c1.9-1.3 2.74-1.03 2.74-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
-            <span data-i18n="hero.ctaGithub">GitHub 下载</span>
+          <a class="btn" id="ctaAndroid" href="https://gitee.com/bio234/pdf-privacy-masker/releases/download/v1.4.10.1/PDFPrivacyMasker-1.4.10.1-arm64.apk" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.8 18.6h2.4"/></svg>
+            <span data-i18n="hero.ctaAndroid">Android 下载</span><small style="font-weight:500;font-size:.72em;opacity:.85" data-i18n="hero.ctaAndroidNote">.apk · 手机</small>
           </a>
         </div>
-        <p class="meta">
+        <p class="meta"><span data-i18n="hero.ctaHint">不确定？Windows 用户选 .exe，手机用户选 .apk</span></p><p class="meta">
           <span data-i18n="hero.meta">Windows · Android · Linux 三端 · 免安装 · v1.4.10</span>
         </p>
       </div>
@@ -506,6 +539,17 @@ h2{font-size:clamp(28px,3vw,42px);line-height:1.18;letter-spacing:-.02em;margin:
           <p data-i18n="steps.s3d">问你要存到哪，另存为新文件。原文件只读，同名自动加序号。</p>
         </div>
       </div>
+          <div class="cta">
+        <a class="btn primary" id="ctaWin2" href="https://gitee.com/bio234/pdf-privacy-masker/releases/download/v1.4.10.1/PDFPrivacyMasker-1.4.10.1.exe" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span data-i18n="hero.ctaWin">Windows 下载</span><small style="font-weight:500;font-size:.72em;opacity:.85" data-i18n="hero.ctaWinNote">.exe · 免安装</small>
+        </a>
+        <a class="btn" id="ctaAndroid2" href="https://gitee.com/bio234/pdf-privacy-masker/releases/download/v1.4.10.1/PDFPrivacyMasker-1.4.10.1-arm64.apk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.8 18.6h2.4"/></svg>
+          <span data-i18n="hero.ctaAndroid">Android 下载</span><small style="font-weight:500;font-size:.72em;opacity:.85" data-i18n="hero.ctaAndroidNote">.apk · 手机</small>
+        </a>
+      </div>
+      <p class="meta"><span data-i18n="hero.ctaHint">不确定？Windows 用户选 .exe，手机用户选 .apk</span></p>
     </section>
   </div>
 
@@ -753,6 +797,18 @@ h2{font-size:clamp(28px,3vw,42px);line-height:1.18;letter-spacing:-.02em;margin:
 
   <!-- 下载 -->
   <div class="wrap">
+    <section class="sec rv" id="why">
+      <div class="sec-head">
+        <span class="kicker" data-i18n="why.kicker">WHY</span>
+        <h2 data-i18n="why.h2">为什么做这个</h2>
+        <p data-i18n="why.p1">父亲处理劳动纠纷时，手里那几份判决书上写着手机号、身份证号和家庭住址。材料要给别人看，却不敢直接上传——在线打码网站要传文件，发给 AI 助手也一样，文件先离开了自己的电脑。</p>
+        <p data-i18n="why.p2">所以做了这个工具：识别和打码全程在本机完成，不联网、不上传，只把遮好的新文件拿出去用，原件一直留在自己手里。</p>
+        <p style="margin-top:14px;font-size:13px;color:var(--ink3)" data-i18n="why.sign">—— 开发者 neurotracee</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
     <section class="sec rv" id="download">
       <div class="dl">
         <div class="dl-in">
@@ -839,6 +895,13 @@ const I18N = {
     "steps.s1t":"拖进去","steps.s1d":"拖入或双击打开 PDF。扫描件、拍照件也直接丢进来，不用先转成文字版。",
     "steps.s2t":"核对","steps.s2d":"每条结果都能取消勾选；认不出的地方，框选一下手动打码。",
     "steps.s3t":"生成","steps.s3d":"问你要存到哪，另存为新文件。原文件只读，同名自动加序号。",
+    "hero.ctaWin":"Windows 下载","hero.ctaWinNote":".exe · 免安装",
+    "hero.ctaAndroid":"Android 下载","hero.ctaAndroidNote":".apk · 手机",
+    "hero.ctaHint":"不确定？Windows 用户选 .exe，手机用户选 .apk",
+    "why.kicker":"WHY","why.h2":"为什么做这个",
+    "why.p1":"父亲处理劳动纠纷时，手里那几份判决书上写着手机号、身份证号和家庭住址。材料要给别人看，却不敢直接上传——在线打码网站要传文件，发给 AI 助手也一样，文件先离开了自己的电脑。",
+    "why.p2":"所以做了这个工具：识别和打码全程在本机完成，不联网、不上传，只把遮好的新文件拿出去用，原件一直留在自己手里。",
+    "why.sign":"—— 开发者 neurotracee",
 
     "detect.kicker":"DETECTION","detect.h2":"自动认出这 9 类",
     "detect.lead":"号码类都带校验（身份证校验位、银行卡 Luhn）。拿不准的一律放过，宁可少打，也不乱打正文。",
@@ -936,6 +999,13 @@ const I18N = {
     "steps.s1t":"Drop it in","steps.s1d":"Drag in or double-click a PDF. Scans and photos work too — no need to convert them to text first.",
     "steps.s2t":"Review","steps.s2d":"Uncheck anything you want to keep. Missed something? Draw a box over it.",
     "steps.s3t":"Export","steps.s3d":"You pick the folder; it saves a new file. The original stays read-only, same-name files get numbered.",
+    "hero.ctaWin":"Windows download","hero.ctaWinNote":".exe · no install",
+    "hero.ctaAndroid":"Android download","hero.ctaAndroidNote":".apk · phone",
+    "hero.ctaHint":"Not sure? Pick .exe on Windows, .apk on a phone.",
+    "why.kicker":"WHY","why.h2":"Why this exists",
+    "why.p1":"While my father was dealing with a labour dispute, the court documents in his hands carried phone numbers, ID numbers and our home address. They had to be shown to other people, but uploading them felt wrong — online redaction sites take your file, and sending it to an AI assistant means the file leaves your computer first.",
+    "why.p2":"So I built this: detection and redaction run entirely on your own machine, offline, with nothing uploaded. Only the masked copy goes out; the original stays with you.",
+    "why.sign":"— neurotracee, developer",
 
     "detect.kicker":"DETECTION","detect.h2":"Nine categories, found for you",
     "detect.lead":"Every number is checksum-validated (ID check digit, bank-card Luhn). Anything uncertain is skipped — better to miss than to redact the body text.",
