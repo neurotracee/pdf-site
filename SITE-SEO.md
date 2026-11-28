@@ -262,3 +262,44 @@ key 文件名：`69cc48825238462b8242efc3eafa4b5f.txt`（在仓库根目录，�
 - 百度、搜狗、360 **都不支持** IndexNow，各自必须登录后台提交，没有免账号路径。
 - IndexNow 只能加速「必应系」的发现；它不影响百度。
 - 必应的索引还会被 Copilot 的搜索引用，所以这条线对 AI 侧也有意义。
+
+## 十三、必应：已验证 + 已提交网站地图（2026-11-28）
+
+### 已经做完的
+
+1. 在必应网站管理员工具里添加了站点 `https://neurotracee.github.io/pdf-site/`（按路径级站点添加，
+   不是整域，因为 `neurotracee.github.io` 的根目录不归这个仓库管）。
+2. 用 **XML 文件验证**通过：把 `BingSiteAuth.xml` 放进了站点根目录，验证状态已变为通过，
+   控制台左侧菜单可用。**这个文件不能删**，删了验证会掉。
+3. 网站地图已提交：`https://neurotracee.github.io/pdf-site/sitemap.xml`，返回
+   「已成功提交以进行处理」，列表里一条，状态「正在处理」。
+
+### 记录：GitHub 推送中断时怎么提交
+
+2026-11-28 当天 `github.com:443` 从本机连不上（curl 21 秒后返回 000、`git push` 报
+`Connection timed out` 或 `Authentication failed`），但 `api.github.com` 正常（200）。
+
+绕过方式：用 Contents API 直接写文件——
+
+```powershell
+$tok = <内嵌在 origin URL 里的令牌>
+$h = @{ Authorization = "Bearer $tok"; Accept = "application/vnd.github+json" }
+$body = @{ message = "提交说明"; content = <base64>; branch = "main" } | ConvertTo-Json
+Invoke-RestMethod -Method Put `
+  -Uri "https://api.github.com/repos/neurotracee/pdf-site/contents/<文件名>" `
+  -Headers $h -Body ([Text.Encoding]::UTF8.GetBytes($body)) -ContentType "application/json"
+```
+
+注意两点：`Authorization` 只要令牌本身，不要带 `用户名:`；更新已有文件要先 `GET` 拿 `sha` 再带上。
+
+### 还没做的
+
+- 必应的「URL 提交」入口在控制台里没找到独立页面（`/webmasters/urlsubmission` 会返回「未找到任何页面」）。
+  实际上 IndexNow 已经把三条 URL 推过去了，作用重叠，可以不再走这个入口。
+- 收录要在 1–3 天后用 `cn.bing.com/search?q=site:neurotracee.github.io` 复查；
+  控制台的「搜索性能」也要等 48 小时才出数据。
+
+### 别忘的坑
+
+- 必应必须用 `cn.bing.com`；`www.bing.com` 在本网络会 `ERR_CONNECTION_RESET`。
+- 但 `www.bing.com/webmasters` 的控制台本身能进，登录用的是本机已登录的微软账号。
