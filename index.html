@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="手机号、身份证号、银行卡号、姓名、地址自动识别并打码，文字层一并抹除。Windows / Android / Linux，全程不联网。">
 <meta name="twitter:image" content="https://neurotracee.github.io/pdf-site/og-cover.png">
 <!-- 权威链接：主站与国内镜像用同一个 canonical，避免重复内容被降权。
-     改域名只需跑 `python seo.py --base https://新地址/`，不要手动改这一行。 -->
+     改域名只需跑 seo.py 的 base 参数，不要手动改这一行。 -->
 <link rel="canonical" href="https://neurotracee.github.io/pdf-site/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="applicable-device" content="pc,mobile">
@@ -1036,6 +1036,20 @@ h2{font-size:clamp(28px,3vw,42px);line-height:1.18;letter-spacing:-.02em;margin:
     </section>
   </div>
 
+  <!-- 详细说明页（独立 URL，便于逐条被搜到/被 AI 摘录） -->
+  <div class="wrap">
+    <section class="sec rv" id="deep">
+      <div class="sec-head">
+        <span class="kicker">DETAIL</span>
+        <h2>要更细的说明，看这两页</h2>
+      </div>
+      <p style="color:var(--ink2);max-width:52em">常见问题按安装、识别、保存、更新、许可的顺序排；识别规则页讲九类信息怎么认、姓名为什么只遮名留姓、扫描件为什么会漏，以及八条已知限制。</p>
+      <div class="dl-btns" style="margin-top:14px">
+        <a class="btn" href="/pdf-site/limits.html">识别规则与已知限制</a>
+        <a class="btn" href="/pdf-site/faq.html">常见问题（16 条）</a>
+      </div>
+    </section>
+  </div>
   <!-- 下载 -->
 
   <div class="wrap">

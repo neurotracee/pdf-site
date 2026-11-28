@@ -11,9 +11,12 @@
 
 ## 一、先说硬约束（决定了方案长什么样）
 
+> **2026-11-28 实测更正**：在本机用各引擎的 User-Agent 直接请求 `https://neurotracee.github.io/pdf-site/`，返回码依次是 Baiduspider 200、Sogou web spider 200、360Spider 200、Bytespider 200、DeepSeekBot 200。也就是说「GitHub Pages 屏蔽百度」是 2015–2022 年的旧状况，现在不成立——**百度可以直接抓主站，镜像从第一优先降为可选备份**。仍然成立的是头条搜索站长平台的 ICP 备案要求（平台规则，与抓取无关）。
+
+
 | 约束 | 后果 | 方案里的应对 |
 | --- | --- | --- |
-| **GitHub Pages 对百度蜘蛛返回 403**，抓不进去 | 主站做得再好，百度也看不到 | 必须有**国内爬虫可达的镜像**，并把 canonical 指向它 |
+| **GitHub Pages 曾被说成对百度蜘蛛返回 403**（旧资料，未复现） | 若真如此，主站再好在百度也看不到 | **2026-11-28 实测已不成立**：Baiduspider / Sogou / 360Spider / Bytespider / DeepSeekBot 拿到的都是 200，镜像不再是前置条件 |
 | **Gitee Pages 已下线** | 原来的「国内白嫖 Pages」路子没了 | 改用 EdgeOne Pages / Cloudflare Pages / 备案域名 + 国内对象存储 |
 | **头条站长平台自 2026-10 起要求 ICP 备案** | 无备案域名无法提交 sitemap | 头条/字节这条线**先靠内容与其他入口被动收录**，备案后再补提交 |
 | 项目是个人业余维护、零预算 | 不能买外链、不能投广告、不能长期租服务器 | 静态托管免费额度 + 自有仓库；只做白帽 |
@@ -27,7 +30,8 @@
 ### 方案 A：腾讯云 EdgeOne Pages（推荐，零成本、国内可达性最好）
 
 1. 用腾讯云账号登录 EdgeOne Pages 控制台；
-2. 新建项目 → 关联 GitHub 仓库 `neurotracee/pdf-site` → 框架选「无 / 静态」；
+2. 新建项目 → 关联 GitHub 仓库 
+eurotracee/pdf-site` → 框架选「无 / 静态」；
 3. 构建命令留空，输出目录填 `/`（仓库本身就是纯静态文件）；
 4. 部署完成后会得到一个 `*.edgeone.app` 的默认域名，这个域名**不需要备案**，国内可直接访问；
 5. 打开这个域名，确认页面、`robots.txt`、`sitemap.xml` 都能正常返回 200。
@@ -60,6 +64,8 @@ python seo.py --check                       # 确认三处一致
 | 文件 | 作用 | 对应要求 |
 | --- | --- | --- |
 | `index.html` | 单页正文 + 全部元信息 | canonical / title / description / OG / JSON-LD / 内容改写 |
+| `limits.html` | 识别规则与八条已知限制（独立 URL） | 长尾词：扫描件漏认、姓名只遮名留姓、为什么不可还原 |
+| `faq.html` | 16 条问答（独立 URL，带 FAQPage 结构化数据） | 长尾词：已保护你的电脑、开发者身份未验证、要不要联网、存哪里 |
 | `sitemap.xml` | 标准 sitemaps.org 0.9 | 百度、360、搜狗、头条都能直接解析同一份，无需分别做格式 |
 | `robots.txt` | 显式放行 9 个爬虫 + Sitemap 声明 | Baiduspider、Sogou web spider、360Spider、Bytespider、DeepSeekBot 等 |
 | `og-cover.png` | 1200×630 分享封面 | OG / Twitter 卡片、AI 摘要配图 |
