@@ -230,3 +230,35 @@ python seo.py --check          # canonical / sitemap / robots 三处一致
 | 图片缺 alt | 0 | — | — |
 | 内链 | 指向两页 | 底部「回到首页 / 下载」 | 底部「回到首页 / 下载」 |
 
+## 十二、必应这条线：可访问，且不需要账号（2026-11-28 实测）
+
+### 现状
+
+- `cn.bing.com` 从国内网络可正常访问（`www.bing.com` 会连接重置，务必用 `cn.bing.com`）。
+- `site:neurotracee.github.io` 在必应也是 0 条 —— 页面原文「没有与此相关的结果」。
+- `www.bing.com/webmasters` 用 curl 能拿到 200（浏览器里先前那次连接重置像是偶发），
+  也就是说控制台本身可能进得去，只是要一个微软账号。
+
+### 已做的事：IndexNow（免账号、免备案、免 www）
+
+IndexNow 是必应 / Yandex / Seznam 共用的一套「我改了，快来抓」的通知协议：
+
+1. 在站点根目录放一个 `<32 位十六进制 key>.txt`，**文件内容就是 key 本身**；
+2. POST 一个 JSON 到端点，声明 host、key、keyLocation 和要抓的 URL；
+3. 返回 200 或 202 表示「已接受」，不代表「已收录」。
+
+本次结果：
+
+| 端点 | 返回 |
+| --- | --- |
+| `https://api.indexnow.org/indexnow` | 202 Accepted |
+| `https://www.bing.com/indexnow` | 200 |
+
+key 文件名：`69cc48825238462b8242efc3eafa4b5f.txt`（在仓库根目录，内容即该串）。
+以后内容更新，跑一次 `python indexnow.py` 即可重新通知。
+
+### 注意
+
+- 百度、搜狗、360 **都不支持** IndexNow，各自必须登录后台提交，没有免账号路径。
+- IndexNow 只能加速「必应系」的发现；它不影响百度。
+- 必应的索引还会被 Copilot 的搜索引用，所以这条线对 AI 侧也有意义。
