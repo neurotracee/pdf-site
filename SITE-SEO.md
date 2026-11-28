@@ -183,3 +183,50 @@ python seo.py --check          # canonical / sitemap / robots 三处一致
 - [ ] `robots.txt` 是否还在放行状态（不要为了「防抄袭」把爬虫挡在门外）；
 - [ ] `sitemap.xml` 的 `lastmod` 是否更新为实际修改日期；
 - [ ] 部署后手动访问一次镜像域名的 `/robots.txt` 与 `/sitemap.xml`，确认返回 200 且不是 GitHub 的 404 页。
+
+## 十一、收录现状与待办（2026-11-28 实测）
+
+### 实测：三家都是 0
+
+用 `site:neurotracee.github.io` 分别查三家，结果一致为「没有结果」：
+
+| 引擎 | 查询方式 | 结果 |
+| --- | --- | --- |
+| 百度 | `m.baidu.com/s?word=site:neurotracee.github.io`（桌面版会弹安全验证，移动端可读到结果页） | 「抱歉，未找到相关结果」 |
+| 搜狗 | `wap.sogou.com` 结果页 | 无结果条目 |
+| 360 | `www.so.com/s?q=site:neurotracee.github.io` | 只有「相关搜索」空壳，无结果条目 |
+
+结论：**站点尚未进入任何一家索引**。在收录之前，页面数量、结构化数据、关键词布局都不产生收益——它们只在「已经被收进去」之后才起作用。
+
+### 顺序（必须按这个顺序，跳步是白干）
+
+1. **站长平台验证站点**（三家各一次，需要你的账号）
+2. **提交 sitemap**，并保持 robots.txt 里的 Sitemap 行指向它
+3. **等抓取与收录**：通常几天到几周，没有任何加急的合法手段
+4. 收录之后，才谈「一个词一个落点」这类页面级优化
+
+### 需要你在后台做的三步（我这边只能到「留好 meta 占位」）
+
+| 平台 | 入口 | 具体动作 | 我需要你给的 |
+| --- | --- | --- | --- |
+| 百度搜索资源平台 | ziyuan.baidu.com | 用户中心 → 站点管理 → 添加站点 `https://neurotracee.github.io/pdf-site/` → 选「HTML 标签验证」 | `baidu-site-verification` 的 content 值（形如 `codeva-XXXX`） |
+| 搜狗站长平台 | zhanzhang.sogou.com | 添加站点 → 验证方式选「HTML 标签」 | `sogou_site_verification` 的 content 值 |
+| 360 站长平台 | zhangzhang.so.com | 添加站点 → 验证方式选「HTML 标签」 | `360-site-verification` 的 content 值 |
+
+拿到三个串之后：我把三页 head 里那段注释占位改成真实 `<meta>`，推一次，你再回各自后台点「验证通过」，然后提交 sitemap 地址 `https://neurotracee.github.io/pdf-site/sitemap.xml`（三家都吃同一份 sitemaps.org 0.9 文件，不用各做一份）。
+
+**头条/抖音（字节系）**：`zhanzhang.toutiao.com` 自 2026-10 起要求站点有 ICP 备案，`neurotracee.github.io` 是境外托管域名，过不了这一关。这条线目前只能靠被动收录，没有提交入口。
+
+### 现阶段页面体检结果（2026-11-28）
+
+| 项目 | 首页 | limits.html | faq.html |
+| --- | --- | --- | --- |
+| title 长度 | 21 字 | 28 字 | 28 字（原 32 字，已压到 30 以内，避免在结果页被截断） |
+| description | 103 字 | 106 字 | 108 字 |
+| canonical | 有 | 有 | 有 |
+| h1 数量 | 1 | 1 | 1 |
+| OG / Twitter 卡 | 12 / 4 | 7 / 4 | 7 / 4 |
+| 结构化数据 | SoftwareApplication + FAQPage(10) | Article + BreadcrumbList | FAQPage(12) + BreadcrumbList |
+| 图片缺 alt | 0 | — | — |
+| 内链 | 指向两页 | 底部「回到首页 / 下载」 | 底部「回到首页 / 下载」 |
+
