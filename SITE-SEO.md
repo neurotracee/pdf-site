@@ -211,7 +211,7 @@ python seo.py --check          # canonical / sitemap / robots 三处一致
 | --- | --- | --- | --- |
 | 百度搜索资源平台 | ziyuan.baidu.com | 用户中心 → 站点管理 → 添加站点 `https://neurotracee.github.io/pdf-site/` → 选「HTML 标签验证」 | `baidu-site-verification` 的 content 值（形如 `codeva-XXXX`） |
 | 搜狗站长平台 | zhanzhang.sogou.com | 添加站点 → 验证方式选「HTML 标签」 | `sogou_site_verification` 的 content 值 |
-| 360 站长平台 | zhangzhang.so.com | 添加站点 → 验证方式选「HTML 标签」 | `360-site-verification` 的 content 值 |
+| 360 站长平台 | zhanzhang.so.com | 添加站点 → 验证方式选「HTML 标签」 | `360-site-verification` 的 content 值 |
 
 拿到三个串之后：我把三页 head 里那段注释占位改成真实 `<meta>`，推一次，你再回各自后台点「验证通过」，然后提交 sitemap 地址 `https://neurotracee.github.io/pdf-site/sitemap.xml`（三家都吃同一份 sitemaps.org 0.9 文件，不用各做一份）。
 
